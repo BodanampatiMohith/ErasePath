@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.bg-grid-canvas{background-size:20px 20px;background-image:radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ffb4ab", "tertiary-fixed": "#ffdcc5", "on-secondary-container": "#b3b1ff", "surface-container-highest": "#343536", "surface-bright": "#38393a", "secondary": "#c3c0ff", "outline": "#908fa0", "tertiary-fixed-dim": "#ffb783", "surface-container": "#1f2021", "surface-container-lowest": "#0d0e0f", "on-secondary-fixed-variant": "#3323cc", "inverse-surface": "#e3e2e3", "on-secondary": "#1d00a5", "on-background": "#e3e2e3", "error-container": "#93000a", "surface-dim": "#121314", "tertiary-container": "#d97721", "surface": "#121314", "on-primary-fixed-variant": "#2f2ebe", "surface-container-low": "#1b1c1d", "on-primary-container": "#0d0096", "on-tertiary-container": "#452000", "on-primary": "#1000a9", "on-secondary-fixed": "#0f0069", "inverse-primary": "#494bd6", "outline-variant": "#464554", "tertiary": "#ffb783", "on-surface": "#e3e2e3", "on-error-container": "#ffdad6", "on-tertiary-fixed-variant": "#703700", "inverse-on-surface": "#303031", "on-surface-variant": "#c7c4d7", "primary-container": "#8083ff", "primary": "#c0c1ff", "on-tertiary-fixed": "#301400", "secondary-container": "#3626ce", "surface-tint": "#c0c1ff", "primary-fixed": "#e1e0ff", "on-primary-fixed": "#07006c", "surface-container-high": "#292a2b", "secondary-fixed-dim": "#c3c0ff", "on-tertiary": "#4f2500", "primary-fixed-dim": "#c0c1ff", "secondary-fixed": "#e2dfff", "on-error": "#690005", "background": "#121314", "surface-variant": "#343536" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1rem", "space-sm": "0.5rem", "margin": "1rem", "margin-mobile": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "gutter": "0.75rem", "gutter-mobile": "0.5rem", "space-md": "0.75rem" }, "fontFamily": { "body-sm": ["Geist"], "headline-xl": ["Geist"], "code-inline": ["JetBrains Mono"], "label-sm": ["JetBrains Mono"], "body-md": ["Geist"], "headline-sm": ["Geist"], "headline-xl-mobile": ["Geist"], "headline-lg-mobile": ["Geist"], "headline-md": ["Geist"], "headline-lg": ["Geist"], "body-lg": ["Geist"], "label-md": ["JetBrains Mono"] }, "fontSize": { "body-sm": ["0.75rem", {"lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "400"}], "headline-xl": ["2rem", {"lineHeight": "2.5rem", "letterSpacing": "-0.025em", "fontWeight": "600"}], "code-inline": ["0.75rem", {"lineHeight": "1rem", "letterSpacing": "0em", "fontWeight": "400"}], "label-sm": ["0.6875rem", {"lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500"}], "body-md": ["0.8125rem", {"lineHeight": "1.375rem", "letterSpacing": "0em", "fontWeight": "400"}], "headline-sm": ["0.875rem", {"lineHeight": "1.25rem", "letterSpacing": "-0.005em", "fontWeight": "600"}], "headline-xl-mobile": ["1.5rem", {"lineHeight": "2rem", "letterSpacing": "-0.02em", "fontWeight": "600"}], "headline-lg-mobile": ["1.25rem", {"lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "600"}], "headline-md": ["1.125rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "500"}], "headline-lg": ["1.5rem", {"lineHeight": "2rem", "letterSpacing": "-0.02em", "fontWeight": "600"}], "body-lg": ["0.9375rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "400"}], "label-md": ["0.8125rem", {"lineHeight": "1.125rem", "letterSpacing": "-0.01em", "fontWeight": "500"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen selection:bg-primary selection:text-on-primary"><aside class="fixed left-0 top-0 h-full w-[230px] bg-surface-container-low z-50 flex flex-col justify-between py-4 shadow-[1px_0_0_0_rgba(255,255,255,0.06)]"><div class="flex flex-col gap-6"><div class="px-5 flex items-center gap-3"><img alt="Brand logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UBktz0ueP85EntwYDTJU_aVaoKe59vAl8AJP1ECpuA4EiQbxelaoh6o-ps2vK_p8GiMIO9OK7q8v7qiDX1Idv2G13VMmVf4gM8hfthoyoRaiO_YEZRlQ4AsSMW29wfI48hlgPN6421hIqR-7p39N-XhLU6mn8NGFB8i-APP-C_Ie2wdBR_ma0DrOa5Q0uC5mZsO7udJ-aCrolhK1Egi3nIv9ZcLBd15of-3HygatpvVrxfSHQ"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight uppercase leading-none">ErasePath</span><span class="font-label-sm text-label-sm text-outline leading-tight mt-1">Control Plane</span></div></div><nav class="flex flex-col gap-4 px-3" data-active-classes="bg-surface-container-highest text-on-surface font-medium"><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Overview</span><a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded transition-colors bg-surface-container-highest text-on-surface font-medium" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span>Dashboard</a></div><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Discover</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="data-sources" href="#"><span class="material-symbols-outlined text-[18px]">database</span>Data Sources</a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="data-map" href="#"><span class="material-symbols-outlined text-[18px]">hub</span>Data Map</a></div><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Operations</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="erasure-requests" href="#"><span class="material-symbols-outlined text-[18px]">rule</span>Erasure Requests</a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="executions" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span>Executions</a></div><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Trust</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="verification" href="#"><span class="material-symbols-outlined text-[18px]">verified</span>Verification</a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[18px]">history_toggle_off</span>Audit Logs</a></div></nav></div><div class="px-3"><nav data-active-classes="bg-surface-container-highest text-on-surface font-medium"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span>Settings</a></nav></div></aside><div class="pl-[230px]"><header class="fixed top-0 left-[230px] right-0 h-14 bg-surface-dim/80 backdrop-blur-md z-40 px-6 flex items-center justify-between shadow-[0_1px_0_0_rgba(255,255,255,0.06)]"><div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm"><span class="hover:text-on-surface transition-colors cursor-pointer">prod-us-east-1</span><span class="text-outline">/</span><span class="text-on-surface">orchestrator</span></div><div class="flex items-center gap-4"><button class="flex items-center gap-3 bg-surface-container px-3 py-1.5 rounded text-outline hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm">Search entities or pipelines...</span><kbd class="font-label-sm text-label-sm bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant">⌘K</kbd></button><div class="flex items-center gap-2 bg-surface-container-high px-2.5 py-1 rounded"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Enforcing</span></div><button class="text-on-surface-variant hover:text-on-surface p-1 transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 min-h-screen bg-surface bg-grid-canvas"><div class="flex flex-col w-full">
+<!-- Interactive Toast Notification Container -->
+<div class="fixed top-16 right-8 z-50 flex flex-col gap-2 pointer-events-none transition-all duration-300" id="toast-carrier"></div>
+<!-- Primary Workspace Content -->
+<div class="p-8 flex flex-col gap-6 max-w-[1440px] mx-auto w-full">
+<!-- 1. Executive Control Header -->
+<header class="flex flex-col xl:flex-row xl:items-center justify-between gap-5 bg-surface-container-low p-6 rounded-xl shadow-xl">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase">Autonomous Cryptographic Ledger Active</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+          Good morning, Alex. <span class="text-on-surface-variant font-normal">Your data infrastructure is under control.</span>
+</h1>
+</div>
+<!-- Health Bar & Primary Trigger -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-3 bg-surface-container px-3.5 py-2 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-label-sm text-on-surface">18/18 Probes Passing</span>
+</div>
+<span class="text-outline text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">24ms rtt</span>
+<span class="text-outline text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container-high px-2 py-0.5 rounded">us-east-prod-mesh</span>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary font-headline-sm text-headline-sm px-4 py-2 rounded-lg shadow-md hover:bg-primary-fixed transition-all duration-200" id="btn-new-request">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>New Erasure Request</span>
+</button>
+</div>
+</header>
+<!-- 2. Top Telemetry Row: 4 Floating Mechanical Panels -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Metric 1: Data Sources -->
+<div class="group bg-surface-container p-5 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-all duration-200 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Data Sources</span>
+<span class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> live sync
+          </span>
+</div>
+<div class="my-3 flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Connected Core Engines</span>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-outline">
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface">PostgreSQL</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface">Redis</span>
+<span class="bg-surface-container-highest px-2 py-0.5 rounded text-on-surface">ClickHouse</span>
+</div>
+</div>
+<!-- Metric 2: Catalog Topology -->
+<div class="group bg-surface-container p-5 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-all duration-200 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-secondary/30 to-transparent"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">Catalog Topology</span>
+<span class="material-symbols-outlined text-[16px] text-outline">schema</span>
+</div>
+<div class="my-3 flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface">47</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tables &amp; Tombstone Sinks</span>
+</div>
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">sync_saved_locally</span>
+<span>Lineage auto-mapped 2m ago</span>
+</div>
+</div>
+<!-- Metric 3: PII Boundary -->
+<div class="group bg-surface-container p-5 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-all duration-200 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary-container/30 to-transparent"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">PII Boundary</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+</div>
+<div class="my-3 flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface">29</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Monitored Fields</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Encrypted / Tokenized</span>
+<span class="text-primary font-code-inline font-medium">100.0%</span>
+</div>
+</div>
+<!-- Metric 4: In-Flight Queue -->
+<div class="group bg-surface-container p-5 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-all duration-200 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-tertiary-container/40 to-transparent"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline tracking-wider uppercase">In-Flight Queue</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary">hourglass_bottom</span>
+</div>
+<div class="my-3 flex items-baseline gap-3">
+<span class="font-headline-xl text-headline-xl text-on-surface">4</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Batches</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Est. cycle completion</span>
+<span class="text-tertiary font-code-inline font-medium">~4m 12s</span>
+</div>
+</div>
+</div>
+<!-- 3. Primary Orchestration Pipeline Panel -->
+<div class="bg-surface-container-low p-6 rounded-xl shadow-xl flex flex-col gap-6 relative overflow-hidden">
+<!-- Top status & Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">ERASURE ORCHESTRATION PIPELINE</h2>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface-variant px-2.5 py-0.5 rounded">Cycle #884</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Real-time cryptographic erasure across distributed streaming &amp; relational tiers</p>
+</div>
+<!-- Dynamic Status Pills -->
+<div class="flex items-center flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-on-surface flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 12 Completed
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-primary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> 2 Running
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high font-label-sm text-label-sm text-tertiary flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 1 Flagged
+          </span>
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">
+            99.98% Eradication Rate
+          </span>
+</div>
+</div>
+<!-- Segmented Multi-colored Orchestration Pipeline Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Orchestration Phasing</span>
+<span class="font-code-inline text-on-surface">Stage 4 / 5 In Progress</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden flex gap-1 p-0.5">
+<div class="h-full bg-secondary rounded-l-full transition-all duration-500" style="width: 72%" title="Completed: Ledger, WAL, Postgres (72%)"></div>
+<div class="h-full bg-primary transition-all duration-500 animate-pulse" style="width: 18%" title="In-Flight: Vector DB, Redis Cache (18%)"></div>
+<div class="h-full bg-tertiary rounded-r-full transition-all duration-500" style="width: 10%" title="Pending Review: Snowflake Legal Hold (10%)"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Tombstone Propagation (72%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Vector Pruning (18%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Policy Exemption Isolation (10%)</span>
+</div>
+</div>
+</div>
+<!-- 3 Key Stats Mini-Panels -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+<div class="bg-surface-container p-4 rounded-lg flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Eradicated Records</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface font-code-inline">4,218,092</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified</span>
+            Postgres WAL &amp; Parquet files synchronized
+          </span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Downstream Propagation</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-secondary font-code-inline">17 / 17</span>
+<span class="font-label-sm text-label-sm text-outline">Syncs OK</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">done_all</span>
+            CDC connectors acknowledged tombstone
+          </span>
+</div>
+<div class="bg-surface-container p-4 rounded-lg flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Cryptographic Integrity</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary font-code-inline">Zero Leaks ✓</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-primary">security</span>
+            Zero cryptographic residual leaks identified
+          </span>
+</div>
+</div>
+</div>
+<!-- 4. Live Orchestration Runs Table -->
+<div class="bg-surface-container-low rounded-xl shadow-xl flex flex-col overflow-hidden">
+<!-- Table Header & Controls -->
+<div class="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface-container-low">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Live Orchestration Runs</h3>
+<p class="font-body-sm text-body-sm text-outline">Forensic audit traces and real-time cryptographic consensus hashes</p>
+</div>
+<!-- Filter / Search Row -->
+<div class="flex items-center gap-3">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-outline absolute left-3 text-[18px]">search</span>
+<input class="bg-surface-container text-on-surface font-body-sm text-body-sm pl-9 pr-12 py-1.5 rounded-lg focus:outline-none focus:bg-surface-container-high transition-colors w-64 placeholder:text-outline" id="filter-runs-input" placeholder="Filter by subject or token..." type="text"/>
+<kbd class="absolute right-2 font-label-sm text-label-sm text-outline bg-surface-container-highest px-1.5 py-0.5 rounded">⌘K</kbd>
+</div>
+<button class="bg-surface-container px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high flex items-center gap-1.5 font-body-sm text-body-sm transition-colors">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>All Scopes</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-6">Subject Entity</th>
+<th class="py-3 px-6">Execution Mode</th>
+<th class="py-3 px-6">Sinks &amp; Scope</th>
+<th class="py-3 px-6">Topology</th>
+<th class="py-3 px-6">Lifecycle Status</th>
+<th class="py-3 px-6">Merkle Proof Token</th>
+<th class="py-3 px-6 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 font-body-sm text-body-sm" id="runs-table-body">
+<!-- Row 1: USER-1029 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">fingerprint</span>
+<span class="font-code-inline font-medium text-on-surface">USER-1029</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">Full Wipe</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-code-inline text-code-inline">
+                Auth, Ledger, S3 Lake
+              </td>
+<td class="py-4 px-6">
+<span class="font-label-sm text-label-sm text-outline">17 Nodes</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Verified Clean
+                </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-code-inline text-code-inline text-outline hover:text-primary cursor-pointer transition-colors" title="Copy Root Hash">
+                  0x8f4d...3a19
+                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-fixed font-headline-sm text-headline-sm px-2 py-1 rounded hover:bg-surface-container-high transition-colors" onclick="handleViewProof('USER-1029')">
+                  View Audit Proof
+                </button>
+</td>
+</tr>
+<!-- Row 2: USER-1030 -->
+<tr class="bg-surface-container hover:bg-surface-container-high transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] animate-spin">refresh</span>
+<span class="font-code-inline font-medium text-on-surface">USER-1030</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">GDPR Art. 17</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-code-inline text-code-inline">
+                Event Bus, Vector DB
+              </td>
+<td class="py-4 px-6">
+<span class="font-label-sm text-label-sm text-outline">8 Nodes</span>
+</td>
+<td class="py-4 px-6">
+<div class="flex flex-col gap-1">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Stage 5/6: Vectors (78%)
+                  </span>
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" style="width: 78%"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="font-code-inline text-code-inline text-outline animate-pulse">Generating HMAC...</span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-fixed font-headline-sm text-headline-sm px-2 py-1 rounded hover:bg-surface-container-highest transition-colors" onclick="handleTracePath('USER-1030')">
+                  Trace Path
+                </button>
+</td>
+</tr>
+<!-- Row 3: USER-1025 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-outline text-[18px]">fingerprint</span>
+<span class="font-code-inline font-medium text-on-surface">USER-1025</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">Anonymize</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-code-inline text-code-inline">
+                Transactional RDS, Cache
+              </td>
+<td class="py-4 px-6">
+<span class="font-label-sm text-label-sm text-outline">14 Nodes</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> HMAC Mask Applied
+                </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-code-inline text-code-inline text-outline hover:text-primary cursor-pointer transition-colors" title="Copy Root Hash">
+                  0x7a2e...b540
+                </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-primary hover:text-primary-fixed font-headline-sm text-headline-sm px-2 py-1 rounded hover:bg-surface-container-high transition-colors" onclick="handleViewProof('USER-1025')">
+                  Audit Token
+                </button>
+</td>
+</tr>
+<!-- Row 4: USER-1018 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors group">
+<td class="py-4 px-6">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">warning</span>
+<span class="font-code-inline font-medium text-on-surface">USER-1018</span>
+</div>
+</td>
+<td class="py-4 px-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">Enterprise Purge</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-code-inline text-code-inline">
+                Billing Engine, Snowflake
+              </td>
+<td class="py-4 px-6">
+<span class="font-label-sm text-label-sm text-outline">12 Nodes</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span> Legal Hold Conflict Flagged
+                </span>
+</td>
+<td class="py-4 px-6">
+<span class="font-code-inline text-code-inline text-outline">Signature Locked</span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-tertiary hover:text-tertiary-fixed font-headline-sm text-headline-sm px-2.5 py-1 rounded bg-tertiary-container/20 hover:bg-tertiary-container/40 transition-colors" onclick="handleResolveExemption('USER-1018')">
+                  Resolve Exemption
+                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Meta -->
+<div class="px-6 py-3.5 bg-surface-container flex items-center justify-between font-label-sm text-label-sm text-outline">
+<div class="flex items-center gap-2">
+<span>Continuous Epoch: #99014-B</span>
+<span>•</span>
+<span class="text-secondary">Merkle Tree Height: 24</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Showing 4 active runs</span>
+<span class="cursor-pointer hover:text-on-surface transition-colors flex items-center gap-1">
+<span>Historical Archives</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+<!-- 5. Bottom Quick Execution Protocol Dock -->
+<div class="bg-surface-container-high p-4 rounded-xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-4 sticky bottom-6 z-30">
+<!-- Hardware Token Verification Indicator -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">usb</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Hardware Token Linked</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">YubiKey 5C NFC (Serial: 8492-X10) Active</span>
+</div>
+</div>
+<!-- Live Execution Purge Form -->
+<div class="flex-1 max-w-2xl w-full flex items-center gap-2">
+<div class="relative flex-1">
+<input class="w-full bg-surface-container-lowest text-on-surface font-code-inline text-body-md px-4 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary placeholder:text-outline/70 transition-all" id="execution-purge-input" placeholder="Enter principal email, UUID, or tenant hash..." type="text"/>
+<span class="absolute right-3 top-2.5 font-label-sm text-label-sm text-outline bg-surface-container-highest px-1.5 py-0.5 rounded cursor-pointer" onclick="clearPurgeInput()">
+            Esc to clear
+          </span>
+</div>
+<button class="bg-error-container hover:bg-error text-on-error-container hover:text-on-error font-headline-sm text-headline-sm px-5 py-2.5 rounded-lg flex items-center gap-2 transition-all duration-200 active:scale-95 shadow-md" id="btn-purge-trigger" onclick="handleExecutePurge()">
+<span>Purge</span>
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function showToast(message, type = 'info') {
+    const carrier = document.getElementById('toast-carrier');
+    if (!carrier) return;
+
+    const toast = document.createElement('div');
+    toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-lg shadow-xl font-label-sm text-label-sm backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 ${
+      type === 'success' 
+        ? 'bg-secondary-container text-on-secondary-container' 
+        : type === 'warning' 
+        ? 'bg-tertiary-container text-on-tertiary-container' 
+        : 'bg-surface-container-highest text-on-surface'
+    }`;
+
+    const icon = type === 'success' ? 'check_circle' : type === 'warning' ? 'warning' : 'info';
+    toast.innerHTML = `<span class="material-symbols-outlined text-[18px]">${icon}</span><span>${message}</span>`;
+    
+    carrier.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-2', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+    });
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', '-translate-y-2');
+      setTimeout(() => toast.remove(), 300);
+    }, 3800);
+  }
+
+  function handleViewProof(entityId) {
+    showToast(`Merkle Root Proof for ${entityId} verified & copied to clipboard`, 'success');
+  }
+
+  function handleTracePath(entityId) {
+    showToast(`Streaming live graph topology nodes for ${entityId}...`, 'info');
+  }
+
+  function handleResolveExemption(entityId) {
+    showToast(`Legal Hold override protocol requested for ${entityId}. Awaiting compliance officer signature.`, 'warning');
+  }
+
+  function clearPurgeInput() {
+    const input = document.getElementById('execution-purge-input');
+    if (input) {
+      input.value = '';
+      input.focus();
+    }
+  }
+
+  function handleExecutePurge() {
+    const input = document.getElementById('execution-purge-input');
+    const val = input ? input.value.trim() : '';
+    if (!val) {
+      showToast('Please specify a subject entity, UUID, or tenant hash', 'warning');
+      input?.focus();
+      return;
+    }
+    showToast(`Initiating cryptographic deletion cycle for: ${val}`, 'success');
+    input.value = '';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      const filterInput = document.getElementById('filter-runs-input');
+      filterInput?.focus();
+    }
+    if (e.key === 'Escape') {
+      const purgeInput = document.getElementById('execution-purge-input');
+      const filterInput = document.getElementById('filter-runs-input');
+      if (document.activeElement === purgeInput) purgeInput.value = '';
+      if (document.activeElement === filterInput) filterInput.value = '';
+    }
+  });
+
+  const filterInput = document.getElementById('filter-runs-input');
+  if (filterInput) {
+    filterInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#runs-table-body tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+  }
+
+  const btnNewReq = document.getElementById('btn-new-request');
+  if (btnNewReq) {
+    btnNewReq.addEventListener('click', () => {
+      const purgeInput = document.getElementById('execution-purge-input');
+      purgeInput?.focus();
+      showToast('Ready for manual subject input or API dispatch', 'info');
+    });
+  }
+</script></main></div></body></html>

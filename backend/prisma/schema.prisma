@@ -1,0 +1,340 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  OPERATOR
+  AUDITOR
+}
+enum SourceType {
+  MYSQL
+  REDIS
+  OPENSEARCH
+  S3
+  VECTOR_DB
+}
+enum SourceStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
+}
+enum ScanStatus {
+  QUEUED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+enum PiiType {
+  EMAIL
+  PHONE
+  NAME
+  ADDRESS
+  IDENTIFIER
+  FINANCIAL
+  HEALTH
+  OTHER
+  NON_PII
+}
+enum ClassMethod {
+  RULE
+  ML
+  HUMAN
+}
+enum RelationType {
+  FOREIGN_KEY
+  INFERRED
+}
+enum RequestStatus {
+  PENDING
+  ANALYZING
+  PLAN_READY
+  PENDING_APPROVAL
+  APPROVED
+  RUNNING
+  PARTIAL
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+enum StepAction {
+  DELETE
+  ANONYMIZE
+  RETAIN
+  REVIEW
+}
+enum StepStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+enum ExecStatus {
+  QUEUED
+  RUNNING
+  PARTIAL
+  COMPLETED
+  FAILED
+}
+enum VerifyStatus {
+  PASSED
+  FAILED
+  PARTIAL
+}
+
+model Organization {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  users     User[]
+  sources   DataSource[]
+
+  @@map("organizations")
+}
+
+model User {
+  id             Int      @id @default(autoincrement())
+  organizationId Int
+  email          String
+  passwordHash   String
+  role           Role
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  refreshTokens  RefreshToken[]
+  requested      ErasureRequest[] @relation("RequestedBy")
+  approved       ErasureRequest[] @relation("ApprovedBy")
+
+  @@unique([organizationId, email])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@map("refresh_tokens")
+}
+
+model DataSource {
+  id                   Int          @id @default(autoincrement())
+  organizationId       Int
+  name                 String
+  type                 SourceType
+  host                 String?
+  port                 Int?
+  databaseName         String?
+  encryptedCredentials String?      @db.Text
+  status               SourceStatus @default(DISCONNECTED)
+  createdAt            DateTime     @default(now())
+  organization         Organization @relation(fields: [organizationId], references: [id])
+  scans                Scan[]
+  tables               TableMeta[]
+  relations            Relation[]
+  requests             ErasureRequest[]
+
+  @@map("data_sources")
+}
+
+model Scan {
+  id             Int        @id @default(autoincrement())
+  organizationId Int
+  dataSourceId   Int
+  status         ScanStatus @default(QUEUED)
+  tablesFound    Int        @default(0)
+  columnsFound   Int        @default(0)
+  piiCandidates  Int        @default(0)
+  relationsFound Int        @default(0)
+  error          String?    @db.Text
+  startedAt      DateTime?
+  completedAt    DateTime?
+  createdAt      DateTime   @default(now())
+  dataSource     DataSource @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+
+  @@map("scans")
+}
+
+model TableMeta {
+  id             Int        @id @default(autoincrement())
+  organizationId Int
+  dataSourceId   Int
+  schemaName     String
+  tableName      String
+  rowCount       Int        @default(0)
+  createdAt      DateTime   @default(now())
+  dataSource     DataSource @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+  columns        ColumnMeta[]
+  childRels      Relation[] @relation("RelChildTable")
+  parentRels     Relation[] @relation("RelParentTable")
+
+  @@index([dataSourceId, tableName])
+  @@map("tables_metadata")
+}
+
+model ColumnMeta {
+  id            Int        @id @default(autoincrement())
+  organizationId Int
+  tableId       Int
+  columnName    String
+  dataType      String
+  isNullable    Boolean
+  isPrimaryKey  Boolean    @default(false)
+  table         TableMeta  @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  classification PiiClassification?
+  childRels     Relation[] @relation("RelChildCol")
+  parentRels    Relation[] @relation("RelParentCol")
+
+  @@index([tableId, columnName])
+  @@map("columns_metadata")
+}
+
+model PiiClassification {
+  id             Int        @id @default(autoincrement())
+  organizationId Int
+  columnId       Int        @unique
+  piiType        PiiType
+  confidence     Decimal    @db.Decimal(5, 4)
+  method         ClassMethod
+  reviewed       Boolean    @default(false)
+  createdAt      DateTime   @default(now())
+  column         ColumnMeta @relation(fields: [columnId], references: [id], onDelete: Cascade)
+
+  @@map("pii_classifications")
+}
+
+model Relation {
+  id             Int          @id @default(autoincrement())
+  organizationId Int
+  dataSourceId   Int
+  childTableId   Int
+  childColumnId  Int
+  parentTableId  Int
+  parentColumnId Int
+  relationType   RelationType
+  confidence     Decimal      @default(1) @db.Decimal(5, 4)
+  approved       Boolean      @default(true)
+  dataSource     DataSource   @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
+  childTable     TableMeta    @relation("RelChildTable", fields: [childTableId], references: [id], onDelete: Cascade)
+  childColumn    ColumnMeta   @relation("RelChildCol", fields: [childColumnId], references: [id], onDelete: Cascade)
+  parentTable    TableMeta    @relation("RelParentTable", fields: [parentTableId], references: [id], onDelete: Cascade)
+  parentColumn   ColumnMeta   @relation("RelParentCol", fields: [parentColumnId], references: [id], onDelete: Cascade)
+
+  @@map("relations")
+}
+
+model ErasureRequest {
+  id                 Int           @id @default(autoincrement())
+  organizationId     Int
+  dataSourceId       Int
+  subjectType        String
+  subjectIdentifier  String
+  hashSalt           String
+  status             RequestStatus @default(PENDING)
+  requestedById      Int
+  approvedById       Int?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  dataSource         DataSource    @relation(fields: [dataSourceId], references: [id])
+  requestedBy        User          @relation("RequestedBy", fields: [requestedById], references: [id])
+  approvedBy         User?         @relation("ApprovedBy", fields: [approvedById], references: [id])
+  steps              PlanStep[]
+  executions         Execution[]
+  preimages          SubjectPreimage[]
+  reports            VerificationReport[]
+
+  @@index([organizationId, subjectIdentifier])
+  @@index([status])
+  @@map("erasure_requests")
+}
+
+model SubjectPreimage {
+  id               Int            @id @default(autoincrement())
+  organizationId   Int
+  erasureRequestId Int
+  tableName        String
+  columnName       String
+  valueHash        String         @db.Char(64)
+  request          ErasureRequest @relation(fields: [erasureRequestId], references: [id], onDelete: Cascade)
+
+  @@index([erasureRequestId])
+  @@map("subject_preimages")
+}
+
+model PlanStep {
+  id               Int            @id @default(autoincrement())
+  organizationId   Int
+  erasureRequestId Int
+  stepOrder        Int
+  action           StepAction
+  tableName        String
+  columnName       String?
+  spec             Json
+  reason           String         @db.Text
+  risk             String         @default("LOW")
+  status           StepStatus     @default(PENDING)
+  rowsAffected     Int?
+  attempts         Int            @default(0)
+  error            String?        @db.Text
+  idempotencyKey   String         @unique
+  request          ErasureRequest @relation(fields: [erasureRequestId], references: [id], onDelete: Cascade)
+
+  @@index([erasureRequestId, stepOrder])
+  @@map("plan_steps")
+}
+
+model Execution {
+  id               Int            @id @default(autoincrement())
+  organizationId   Int
+  erasureRequestId Int
+  idempotencyKey   String         @unique
+  status           ExecStatus     @default(QUEUED)
+  retryCount       Int            @default(0)
+  startedAt        DateTime?
+  completedAt      DateTime?
+  request          ErasureRequest @relation(fields: [erasureRequestId], references: [id])
+
+  @@map("executions")
+}
+
+model VerificationReport {
+  id                 Int            @id @default(autoincrement())
+  organizationId     Int
+  erasureRequestId   Int
+  tablesScanned      Int            @default(0)
+  locationsChecked   Int            @default(0)
+  residualCount      Int            @default(0)
+  status             VerifyStatus
+  report             Json
+  createdAt          DateTime       @default(now())
+  request            ErasureRequest @relation(fields: [erasureRequestId], references: [id])
+
+  @@map("verification_reports")
+}
+
+model AuditEvent {
+  id           Int      @id @default(autoincrement())
+  organizationId Int
+  actorId      Int?
+  eventType    String
+  resourceType String?
+  resourceId   String?
+  payload      Json?
+  previousHash String?  @db.Char(64)
+  eventHash    String   @db.Char(64)
+  createdAt    DateTime @default(now()) @db.DateTime(3)
+
+  @@index([organizationId, id])
+  @@index([resourceType, resourceId])
+  @@map("audit_events")
+}

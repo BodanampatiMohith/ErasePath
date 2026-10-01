@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.bg-grid-canvas{background-size:20px 20px;background-image:radial-gradient(circle,rgba(255,255,255,0.05) 1px,transparent 1px);}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error": "#ffb4ab", "tertiary-fixed": "#ffdcc5", "on-secondary-container": "#b3b1ff", "surface-container-highest": "#343536", "surface-bright": "#38393a", "secondary": "#c3c0ff", "outline": "#908fa0", "tertiary-fixed-dim": "#ffb783", "surface-container": "#1f2021", "surface-container-lowest": "#0d0e0f", "on-secondary-fixed-variant": "#3323cc", "inverse-surface": "#e3e2e3", "on-secondary": "#1d00a5", "on-background": "#e3e2e3", "error-container": "#93000a", "surface-dim": "#121314", "tertiary-container": "#d97721", "surface": "#121314", "on-primary-fixed-variant": "#2f2ebe", "surface-container-low": "#1b1c1d", "on-primary-container": "#0d0096", "on-tertiary-container": "#452000", "on-primary": "#1000a9", "on-secondary-fixed": "#0f0069", "inverse-primary": "#494bd6", "outline-variant": "#464554", "tertiary": "#ffb783", "on-surface": "#e3e2e3", "on-error-container": "#ffdad6", "on-tertiary-fixed-variant": "#703700", "inverse-on-surface": "#303031", "on-surface-variant": "#c7c4d7", "primary-container": "#8083ff", "primary": "#c0c1ff", "on-tertiary-fixed": "#301400", "secondary-container": "#3626ce", "surface-tint": "#c0c1ff", "primary-fixed": "#e1e0ff", "on-primary-fixed": "#07006c", "surface-container-high": "#292a2b", "secondary-fixed-dim": "#c3c0ff", "on-tertiary": "#4f2500", "primary-fixed-dim": "#c0c1ff", "secondary-fixed": "#e2dfff", "on-error": "#690005", "background": "#121314", "surface-variant": "#343536" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1rem", "space-sm": "0.5rem", "margin": "1rem", "margin-mobile": "0.75rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "gutter": "0.75rem", "gutter-mobile": "0.5rem", "space-md": "0.75rem" }, "fontFamily": { "body-sm": ["Geist"], "headline-xl": ["Geist"], "code-inline": ["JetBrains Mono"], "label-sm": ["JetBrains Mono"], "body-md": ["Geist"], "headline-sm": ["Geist"], "headline-xl-mobile": ["Geist"], "headline-lg-mobile": ["Geist"], "headline-md": ["Geist"], "headline-lg": ["Geist"], "body-lg": ["Geist"], "label-md": ["JetBrains Mono"] }, "fontSize": { "body-sm": ["0.75rem", {"lineHeight": "1.125rem", "letterSpacing": "0em", "fontWeight": "400"}], "headline-xl": ["2rem", {"lineHeight": "2.5rem", "letterSpacing": "-0.025em", "fontWeight": "600"}], "code-inline": ["0.75rem", {"lineHeight": "1rem", "letterSpacing": "0em", "fontWeight": "400"}], "label-sm": ["0.6875rem", {"lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500"}], "body-md": ["0.8125rem", {"lineHeight": "1.375rem", "letterSpacing": "0em", "fontWeight": "400"}], "headline-sm": ["0.875rem", {"lineHeight": "1.25rem", "letterSpacing": "-0.005em", "fontWeight": "600"}], "headline-xl-mobile": ["1.5rem", {"lineHeight": "2rem", "letterSpacing": "-0.02em", "fontWeight": "600"}], "headline-lg-mobile": ["1.25rem", {"lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "600"}], "headline-md": ["1.125rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.01em", "fontWeight": "500"}], "headline-lg": ["1.5rem", {"lineHeight": "2rem", "letterSpacing": "-0.02em", "fontWeight": "600"}], "body-lg": ["0.9375rem", {"lineHeight": "1.5rem", "letterSpacing": "-0.005em", "fontWeight": "400"}], "label-md": ["0.8125rem", {"lineHeight": "1.125rem", "letterSpacing": "-0.01em", "fontWeight": "500"}] } } } };</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen selection:bg-primary selection:text-on-primary"><aside class="fixed left-0 top-0 h-full w-[230px] bg-surface-container-low z-50 flex flex-col justify-between py-4 shadow-[1px_0_0_0_rgba(255,255,255,0.06)]"><div class="flex flex-col gap-6"><div class="px-5 flex items-center gap-3"><img alt="Brand logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UBktz0ueP85EntwYDTJU_aVaoKe59vAl8AJP1ECpuA4EiQbxelaoh6o-ps2vK_p8GiMIO9OK7q8v7qiDX1Idv2G13VMmVf4gM8hfthoyoRaiO_YEZRlQ4AsSMW29wfI48hlgPN6421hIqR-7p39N-XhLU6mn8NGFB8i-APP-C_Ie2wdBR_ma0DrOa5Q0uC5mZsO7udJ-aCrolhK1Egi3nIv9ZcLBd15of-3HygatpvVrxfSHQ"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight uppercase leading-none">ErasePath</span><span class="font-label-sm text-label-sm text-outline leading-tight mt-1">Control Plane</span></div></div><nav class="flex flex-col gap-4 px-3" data-active-classes="bg-surface-container-highest text-on-surface font-medium"><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Overview</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span>Dashboard</a></div><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Discover</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="data-sources" href="#"><span class="material-symbols-outlined text-[18px]">database</span>Data Sources</a><a aria-current="page" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded transition-colors bg-surface-container-highest text-on-surface font-medium" data-path="data-map" href="#"><span class="material-symbols-outlined text-[18px]">hub</span>Data Map</a></div><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Operations</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="erasure-requests" href="#"><span class="material-symbols-outlined text-[18px]">rule</span>Erasure Requests</a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="executions" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span>Executions</a></div><div class="flex flex-col gap-1"><span class="px-2 font-label-sm text-label-sm text-outline uppercase tracking-wider">Trust</span><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="verification" href="#"><span class="material-symbols-outlined text-[18px]">verified</span>Verification</a><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="audit-logs" href="#"><span class="material-symbols-outlined text-[18px]">history_toggle_off</span>Audit Logs</a></div></nav></div><div class="px-3"><nav data-active-classes="bg-surface-container-highest text-on-surface font-medium"><a class="flex items-center gap-2.5 px-2.5 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span>Settings</a></nav></div></aside><div class="pl-[230px]"><header class="fixed top-0 left-[230px] right-0 h-14 bg-surface-dim/80 backdrop-blur-md z-40 px-6 flex items-center justify-between shadow-[0_1px_0_0_rgba(255,255,255,0.06)]"><div class="flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm"><span class="hover:text-on-surface transition-colors cursor-pointer">prod-us-east-1</span><span class="text-outline">/</span><span class="text-on-surface">orchestrator</span></div><div class="flex items-center gap-4"><button class="flex items-center gap-3 bg-surface-container px-3 py-1.5 rounded text-outline hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-body-sm text-body-sm">Search entities or pipelines...</span><kbd class="font-label-sm text-label-sm bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant">⌘K</kbd></button><div class="flex items-center gap-2 bg-surface-container-high px-2.5 py-1 rounded"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Enforcing</span></div><button class="text-on-surface-variant hover:text-on-surface p-1 transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-14 min-h-screen bg-surface bg-grid-canvas"><div class="flex flex-col w-full relative select-none overflow-hidden" style="height: calc(100vh - 3.5rem);">
+<!-- SVG Filter Definitions for Pipeline Glow & Canvas Connections -->
+<svg aria-hidden="true" class="absolute w-0 h-0 pointer-events-none">
+<defs>
+<lineargradient id="streamGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#494bd6" stop-opacity="0.2"></stop>
+<stop offset="50%" stop-color="#c0c1ff" stop-opacity="0.95"></stop>
+<stop offset="100%" stop-color="#8083ff" stop-opacity="0.2"></stop>
+</lineargradient>
+<lineargradient id="alertGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#ffb4ab" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#93000a" stop-opacity="0.4"></stop>
+</lineargradient>
+<marker id="arrow" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="7" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#908fa0"></path>
+</marker>
+<marker id="arrow-active" markerheight="5" markerwidth="5" orient="auto-start-reverse" refx="7" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c0c1ff"></path>
+</marker>
+</defs>
+</svg>
+<!-- Interactive Workspace Canvas & Pan/Zoom Grid Container -->
+<div class="relative w-full h-full overflow-hidden cursor-grab active:cursor-grabbing" id="viewport-canvas">
+<!-- Orthogonal & Curvature Bezier Dynamic Connection Bus -->
+<svg class="absolute inset-0 w-[2400px] h-[1600px] pointer-events-none z-10" id="canvas-wires" style="transform: translate3d(0, 0, 0);">
+<!-- Wire 1: API Gateway to users (active primary cascade) -->
+<path d="M 330 200 C 420 200, 420 330, 490 330" fill="none" marker-end="url(#arrow)" stroke="#464554" stroke-dasharray="4 4" stroke-width="2"></path>
+<path class="animate-pulse" d="M 330 200 C 420 200, 420 330, 490 330" fill="none" stroke="url(#streamGrad)" stroke-dasharray="12 120" stroke-linecap="round" stroke-width="2"></path>
+<!-- Wire 2: API Gateway to session_cache -->
+<path d="M 330 180 C 430 180, 430 110, 520 110" fill="none" marker-end="url(#arrow)" stroke="#464554" stroke-width="1.5"></path>
+<!-- Wire 3: users to session_cache (Sync invalidation) -->
+<path d="M 640 280 C 640 200, 620 170, 620 155" fill="none" marker-end="url(#arrow)" stroke="#464554" stroke-width="1.5"></path>
+<!-- Wire 4: users to orders & billing -->
+<path d="M 770 360 C 860 360, 860 250, 940 250" fill="none" marker-end="url(#arrow)" stroke="#464554" stroke-width="1.5"></path>
+<path d="M 770 360 C 860 360, 860 250, 940 250" fill="none" stroke="url(#streamGrad)" stroke-dasharray="10 80" stroke-width="2"></path>
+<!-- Wire 5: users to user_search_index (Alert link) -->
+<path d="M 770 410 C 860 410, 860 520, 940 520" fill="none" marker-end="url(#arrow)" stroke="#93000a" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<!-- Wire 6: users to analytics_events (S3 stream) -->
+<path d="M 630 520 C 630 630, 560 690, 540 730" fill="none" marker-end="url(#arrow)" stroke="#464554" stroke-width="1.5"></path>
+<!-- Wire 7: orders to vector_embeddings -->
+<path d="M 1080 300 C 1140 300, 1140 420, 1200 420" fill="none" marker-end="url(#arrow)" stroke="#464554" stroke-width="1.5"></path>
+<!-- Wire 8: users to vector_embeddings -->
+<path d="M 770 380 C 960 380, 1050 440, 1200 440" fill="none" marker-end="url(#arrow-active)" stroke="#464554" stroke-dasharray="6 4" stroke-width="1.5"></path>
+</svg>
+<!-- Node Topology Field -->
+<div class="absolute inset-0 w-[2400px] h-[1600px] z-20 pointer-events-auto" id="nodes-container">
+<!-- Node 1: API Gateway (Ingress Edge) -->
+<div class="absolute left-[70px] top-[140px] w-[260px] bg-surface-container rounded-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer group" id="node-ingress">
+<div class="h-9 px-3.5 bg-surface-container-high rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">API Gateway</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">Envoy v1.28</span>
+</div>
+<div class="p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Class</span>
+<span class="text-secondary font-medium">Ingress Boundary</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">ip_address</span>
+<span class="font-label-sm text-label-sm text-outline">Network PII</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">authorization</span>
+<span class="font-label-sm text-label-sm text-primary">JWT Claims</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1 font-label-sm text-label-sm text-outline">
+<span>Throughput</span>
+<span class="text-on-surface font-code-inline">2,840 req/s</span>
+</div>
+</div>
+</div>
+<!-- Node 2: Primary Core - USERS (Selected State with Halo Glow) -->
+<div class="absolute left-[490px] top-[260px] w-[280px] bg-surface-container-high rounded-xl shadow-[0_0_0_2px_rgba(99,102,241,0.9),0_12px_40px_rgba(0,0,0,0.8)] cursor-pointer ring-offset-4 ring-offset-surface" id="node-users">
+<!-- Node Top Header -->
+<div class="h-10 px-3.5 bg-surface-container-highest rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">users</span>
+<span class="font-label-sm text-label-sm text-primary px-1.5 py-0.5 rounded bg-surface-container-lowest">Primary</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+</div>
+<!-- Node Meta Bar -->
+<div class="px-3.5 py-2 bg-surface-container-low flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">Engine: <span class="text-on-surface font-code-inline">Postgres 16.2</span></span>
+<span class="text-tertiary-fixed font-medium">5 PII Fields</span>
+</div>
+<!-- Node Body Columns & PII Badges -->
+<div class="p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between bg-surface-container px-2.5 py-1.5 rounded group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">key</span>
+<span class="font-code-inline text-code-inline text-on-surface font-medium">email</span>
+</div>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Direct</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container px-2.5 py-1.5 rounded group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">call</span>
+<span class="font-code-inline text-code-inline text-on-surface font-medium">phone_number</span>
+</div>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Direct</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container px-2.5 py-1.5 rounded group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">password</span>
+<span class="font-code-inline text-code-inline text-on-surface font-medium">password_hash</span>
+</div>
+<span class="bg-surface-container-highest text-outline font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Secret</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container px-2.5 py-1.5 rounded group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-outline">cake</span>
+<span class="font-code-inline text-code-inline text-on-surface font-medium">date_of_birth</span>
+</div>
+<span class="bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Quasi</span>
+</div>
+<!-- Downstream Count Micro Footer -->
+<div class="mt-1 pt-2 flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">alt_route</span>
+<span>5 Cascade Paths</span>
+</span>
+<span class="text-primary font-medium">Selected</span>
+</div>
+</div>
+</div>
+<!-- Node 3: In-Memory Cache (Redis) -->
+<div class="absolute left-[520px] top-[70px] w-[250px] bg-surface-container rounded-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" id="node-cache">
+<div class="h-9 px-3.5 bg-surface-container-high rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">session_cache</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">Redis v7.2</span>
+</div>
+<div class="p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline">TTL Policy</span>
+<span class="text-on-surface font-code-inline">7d sliding (Volatile)</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">user_token</span>
+<span class="font-label-sm text-label-sm text-secondary">Session PII</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">last_login_ip</span>
+<span class="font-label-sm text-label-sm text-outline">Telemetry</span>
+</div>
+</div>
+</div>
+<!-- Node 4: Financial DB (Orders & Billing) -->
+<div class="absolute left-[940px] top-[180px] w-[270px] bg-surface-container rounded-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" id="node-billing">
+<div class="h-9 px-3.5 bg-surface-container-high rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">orders &amp; billing</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">Shard-02</span>
+</div>
+<div class="p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">billing_address</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed">PCI-DSS</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">card_last_four</span>
+<span class="font-label-sm text-label-sm text-outline">Tokenized</span>
+</div>
+<div class="flex items-center justify-between pt-1 font-label-sm text-label-sm text-outline">
+<span>Erasure Policy</span>
+<span class="text-on-surface font-code-inline">Anonymize + Retain</span>
+</div>
+</div>
+</div>
+<!-- Node 5: Search Index (Elasticsearch - ALERT STATE) -->
+<div class="absolute left-[940px] top-[460px] w-[280px] bg-surface-container rounded-xl shadow-[0_0_0_1px_rgba(255,180,171,0.6),0_12px_28px_rgba(147,0,10,0.35)] cursor-pointer" id="node-search">
+<div class="h-9 px-3.5 bg-error-container/40 rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-headline-sm text-headline-sm text-error font-medium">user_search_index</span>
+</div>
+<span class="font-label-sm text-label-sm text-error-container bg-error px-1.5 py-0.5 rounded uppercase font-semibold">Alert</span>
+</div>
+<div class="p-3.5 flex flex-col gap-2">
+<div class="p-2 bg-error-container/20 rounded flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm text-on-error-container leading-tight">
+              Unsanitized raw street address discovered in index shard <span class="font-code-inline">idx_usr_v4</span>.
+            </p>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="font-code-inline text-code-inline text-error">raw_street_addr</span>
+<span class="font-label-sm text-label-sm text-error">Unencrypted</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-1">
+<span>Cluster Status</span>
+<span class="text-error font-code-inline">Syncing (8.12.1)</span>
+</div>
+</div>
+</div>
+<!-- Node 6: Cold Lake (Analytics & Clickhouse) -->
+<div class="absolute left-[380px] top-[710px] w-[280px] bg-surface-container rounded-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" id="node-analytics">
+<div class="h-9 px-3.5 bg-surface-container-high rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">analytics_events</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">ClickHouse / S3</span>
+</div>
+<div class="p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">pseudonymized_id</span>
+<span class="font-label-sm text-label-sm text-secondary">HMAC-SHA256</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">device_fingerprint</span>
+<span class="font-label-sm text-label-sm text-outline">Ephemeral</span>
+</div>
+<div class="flex items-center justify-between pt-1 font-label-sm text-label-sm text-outline">
+<span>Tombstone Action</span>
+<span class="text-on-surface font-code-inline">Re-partition Daily</span>
+</div>
+</div>
+</div>
+<!-- Node 7: AI Vectors (Vector DB) -->
+<div class="absolute left-[1200px] top-[380px] w-[270px] bg-surface-container rounded-xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" id="node-vectors">
+<div class="h-9 px-3.5 bg-surface-container-high rounded-t-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">vector_embeddings</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline px-1.5 py-0.5 rounded bg-surface-container-lowest">Pinecone Pod</span>
+</div>
+<div class="p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2.5 py-1.5 rounded">
+<span class="font-code-inline text-code-inline text-on-surface">usr_context_768d</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed">Embedding</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Dimensions</span>
+<span class="text-on-surface font-code-inline">768 Float32</span>
+</div>
+<div class="flex items-center justify-between pt-1 font-label-sm text-label-sm text-outline">
+<span>Downstream Purge</span>
+<span class="text-primary font-code-inline">Cosine Zero-Out</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FLOATING WORKSPACE TOOLBAR (Top Center Dock) -->
+<div class="absolute top-4 left-6 right-[360px] z-30 flex items-center justify-between pointer-events-none">
+<!-- Left Group: Search Bar & Schema Filter Chips -->
+<div class="flex items-center gap-3 bg-surface-container-high/90 backdrop-blur-md px-3 py-2 rounded-xl shadow-xl pointer-events-auto">
+<!-- Fast Filter Input -->
+<div class="flex items-center gap-2 bg-surface-container-lowest px-3 py-1.5 rounded text-on-surface-variant w-64">
+<span class="material-symbols-outlined text-[16px] text-outline">filter_alt</span>
+<input class="bg-transparent border-0 outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline w-full focus:ring-0 p-0" placeholder="Filter schema, table, field..." type="text" value=""/>
+<kbd class="font-label-sm text-label-sm bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant font-mono">⌘F</kbd>
+</div>
+<!-- Vertical Divider Accent -->
+<div class="w-px h-5 bg-outline-variant/50"></div>
+<!-- Filter Badges / Chips -->
+<div class="flex items-center gap-1.5">
+<button class="bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>All Nodes</span>
+<span class="bg-surface-container-lowest/40 px-1.5 py-0.2 rounded-full font-mono text-[10px]">7</span>
+</button>
+<button class="bg-surface-container text-outline hover:text-on-surface px-2.5 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>PII Only</span>
+<span class="bg-surface-container-highest px-1.5 py-0.2 rounded-full font-mono text-[10px] text-tertiary-fixed">19</span>
+</button>
+<button class="bg-surface-container text-outline hover:text-on-surface px-2.5 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Active Streams</span>
+</button>
+<button class="bg-surface-container text-outline hover:text-on-surface px-2.5 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1.5 transition-colors" type="button">
+<span>Cascade Deprecations</span>
+</button>
+</div>
+</div>
+<!-- Right Controls: Zoom, Reset, DAG, Export -->
+<div class="flex items-center gap-1.5 bg-surface-container-high/90 backdrop-blur-md p-1.5 rounded-xl shadow-xl pointer-events-auto">
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" id="zoom-out-btn" title="Zoom out" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface px-1.5 font-mono min-w-[45px] text-center" id="zoom-level">100%</span>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" id="zoom-in-btn" title="Zoom in" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<div class="w-px h-5 bg-outline-variant/50 mx-1"></div>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" id="reset-canvas-btn" title="Reset Viewport" type="button">
+<span class="material-symbols-outlined text-[18px]">crop_free</span>
+</button>
+<button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" title="Auto-layout DAG" type="button">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+</button>
+<button class="px-2.5 h-8 rounded flex items-center gap-1 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors font-body-sm text-body-sm" title="Export Graph" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>SVG</span>
+</button>
+</div>
+</div>
+<!-- FLOATING MINIMAP / RADAR (Bottom Left) -->
+<div class="absolute bottom-12 left-6 z-30 w-52 h-36 bg-surface-container-lowest/85 backdrop-blur-md rounded-xl p-2.5 shadow-xl flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm">
+<span class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>TOPOLOGY RADAR</span>
+</span>
+<span class="font-mono text-[10px]">7 NODES</span>
+</div>
+<!-- Mini Radar Layout Display -->
+<div class="relative w-full h-20 bg-surface-container/60 rounded overflow-hidden">
+<!-- Viewport Frame Indicator -->
+<div class="absolute left-3 top-2 w-28 h-14 bg-primary/10 rounded pointer-events-none"></div>
+<!-- Node Mini Dots -->
+<span class="absolute left-4 top-5 w-2 h-1.5 bg-outline rounded-sm" title="API Gateway"></span>
+<span class="absolute left-12 top-6 w-3 h-2 bg-primary rounded-sm shadow-[0_0_4px_#c0c1ff]" title="users (Active)"></span>
+<span class="absolute left-12 top-2.5 w-2 h-1.5 bg-secondary rounded-sm" title="session_cache"></span>
+<span class="absolute left-22 top-4 w-2 h-1.5 bg-tertiary-fixed rounded-sm" title="orders"></span>
+<span class="absolute left-22 top-10 w-2.5 h-1.5 bg-error rounded-sm" title="user_search_index"></span>
+<span class="absolute left-9 top-14 w-2.5 h-1.5 bg-outline-variant rounded-sm" title="analytics_events"></span>
+<span class="absolute left-28 top-8 w-2 h-1.5 bg-secondary-fixed-dim rounded-sm" title="vectors"></span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline pt-0.5">
+<span>Auto-sync enabled</span>
+<span class="text-on-surface font-mono">1.2ms</span>
+</div>
+</div>
+<!-- RIGHT DOCKED/FLOATING DETAIL INSPECTOR PALETTE (320px) -->
+<aside class="absolute top-4 right-6 bottom-12 w-80 bg-surface-container-low/95 backdrop-blur-xl rounded-xl p-5 shadow-2xl z-30 flex flex-col justify-between overflow-y-auto">
+<!-- Top Inspector Identity -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between pb-3">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Context Inspector</span>
+<span class="font-code-inline text-code-inline text-primary">ent_09xPg91users</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</button>
+<button class="text-outline hover:text-on-surface p-1 rounded hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Main Entity Name & Badge -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface font-semibold">users</h2>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm text-label-sm uppercase">Postgres 16</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Primary production account table holding customer authentication identities, credentials, and billing relational links.
+        </p>
+</div>
+<!-- Real-Time Node Telemetry Cards -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="bg-surface-container p-2.5 rounded flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline">Replicas</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-mono">3 Active</span>
+</div>
+<div class="bg-surface-container p-2.5 rounded flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline">P95 Latency</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-mono">~420μs</span>
+</div>
+</div>
+<!-- Zero Knowledge Verification Status Banner -->
+<div class="bg-surface-container p-3 rounded flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">ZK Proof Engine</span>
+<span class="font-label-sm text-label-sm text-outline">Halo2 Circuit Online</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-primary/20 text-primary px-2 py-0.5 rounded font-mono">ENFORCING</span>
+</div>
+<!-- Detected PII Classification Inventory -->
+<div class="flex flex-col gap-2 pt-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Detected PII Attributes (5)</span>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">Scan History</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Field 1 -->
+<div class="bg-surface-container p-2.5 rounded flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-inline text-code-inline text-on-surface font-medium">email</span>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Direct ID</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Standard: RFC 5322</span>
+<span class="text-tertiary-fixed">High Impact</span>
+</div>
+</div>
+<!-- Field 2 -->
+<div class="bg-surface-container p-2.5 rounded flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-inline text-code-inline text-on-surface font-medium">phone_number</span>
+<span class="bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Quasi-ID</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Standard: E.164</span>
+<span class="text-on-surface">Cascades (2)</span>
+</div>
+</div>
+<!-- Field 3 -->
+<div class="bg-surface-container p-2.5 rounded flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-code-inline text-code-inline text-on-surface font-medium">date_of_birth</span>
+<span class="bg-tertiary-container/30 text-tertiary-fixed font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase">Age Gating</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-outline">
+<span>Standard: ISO 8601</span>
+<span class="text-outline">Anonymized</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Downstream Cascade Policy -->
+<div class="flex flex-col gap-1.5 pt-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Default Erasure Policy</span>
+<div class="bg-surface-container-lowest p-2.5 rounded flex items-center justify-between">
+<span class="font-code-inline text-code-inline text-tertiary font-mono">CASCADE_NULLIFY_AND_REINDEX</span>
+<span class="material-symbols-outlined text-[16px] text-outline">tune</span>
+</div>
+</div>
+</div>
+<!-- Bottom Inspector Actions -->
+<div class="pt-4 flex flex-col gap-2">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 shadow-lg transition-all duration-150" type="button">
+<span>Trace Erasure Path</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm py-2 px-3 rounded-lg flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>View Invalidation Audit Log</span>
+</button>
+</div>
+</aside>
+<!-- BOTTOM REALTIME STATUS & CDC RIBBON (Full-Width Bottom Bar) -->
+<footer class="absolute bottom-0 left-0 right-0 h-9 bg-surface-container-lowest/90 backdrop-blur-md px-6 flex items-center justify-between z-40 text-on-surface-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-6">
+<!-- CDC Pipeline Indicator -->
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface font-medium">CDC Pipeline:</span>
+<span class="text-on-surface-variant">Online</span>
+<span class="font-mono text-outline">(1,420 ev/s)</span>
+</div>
+<!-- Divider -->
+<span class="text-outline-variant">•</span>
+<!-- GDPR Compliance -->
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[14px]">task_alt</span>
+<span>GDPR Art. 17 Verification: <span class="text-on-surface font-medium">100% Pass</span></span>
+</div>
+<!-- Divider -->
+<span class="text-outline-variant">•</span>
+<!-- ZK Tombstone Hash -->
+<div class="flex items-center gap-1.5">
+<span class="text-outline">ZK Tombstone Root:</span>
+<span class="font-code-inline text-code-inline text-tertiary">0x8a91c5...f31a44e</span>
+<span class="material-symbols-outlined text-[13px] text-outline cursor-pointer hover:text-on-surface">content_copy</span>
+</div>
+</div>
+<!-- Canvas Spatial Coordinates Status -->
+<div class="flex items-center gap-4 text-outline font-mono">
+<span>X: 490 Y: 260</span>
+<span>ENTITIES: 7</span>
+<span>EDGES: 8</span>
+</div>
+</footer>
+</div>
+<script>
+  // Simple interactive zoom state simulation for the workbench canvas
+  (function initCanvasControls() {
+    let currentZoom = 100;
+    const zoomLevelEl = document.getElementById('zoom-level');
+    const zoomInBtn = document.getElementById('zoom-in-btn');
+    const zoomOutBtn = document.getElementById('zoom-out-btn');
+    const resetBtn = document.getElementById('reset-canvas-btn');
+    const nodesContainer = document.getElementById('nodes-container');
+    const wiresContainer = document.getElementById('canvas-wires');
+
+    function applyZoom(delta) {
+      currentZoom = Math.min(Math.max(currentZoom + delta, 50), 175);
+      if (zoomLevelEl) zoomLevelEl.textContent = currentZoom + '%';
+      const scaleVal = currentZoom / 100;
+      if (nodesContainer && wiresContainer) {
+        const transform = 'scale(' + scaleVal + ')';
+        nodesContainer.style.transformOrigin = '200px 150px';
+        wiresContainer.style.transformOrigin = '200px 150px';
+        nodesContainer.style.transform = transform;
+        wiresContainer.style.transform = transform;
+      }
+    }
+
+    if (zoomInBtn) zoomInBtn.addEventListener('click', () => applyZoom(15));
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => applyZoom(-15));
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      currentZoom = 100;
+      if (zoomLevelEl) zoomLevelEl.textContent = '100%';
+      if (nodesContainer && wiresContainer) {
+        nodesContainer.style.transform = 'scale(1)';
+        wiresContainer.style.transform = 'scale(1)';
+      }
+    });
+  })();
+</script></main></div></body></html>

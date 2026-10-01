@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+__pycache__/
+.venv/
+.DS_Store
+coverage/
+ml-service/.venv/
+ml-service/training/dataset.csv
+ml-service/app/model/*.joblib

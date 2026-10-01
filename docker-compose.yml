@@ -1,0 +1,45 @@
+services:
+  platform-db:
+    image: mysql:8.0
+    container_name: erasepath-platform-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: erasepath
+      MYSQL_USER: erasepath
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+    ports:
+      - "3307:3306"
+    volumes:
+      - platform-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      retries: 20
+  target-db:
+    image: mysql:8.0
+    container_name: erasepath-target-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${TARGET_ROOT_PASSWORD:?Set TARGET_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: erasepath_demo
+      MYSQL_USER: ep_target
+      MYSQL_PASSWORD: ${TARGET_PASSWORD:?Set TARGET_PASSWORD in .env}
+    ports:
+      - "3308:3306"
+    volumes:
+      - target-data:/var/lib/mysql
+      - ./target-db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${TARGET_ROOT_PASSWORD}"]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7
+    container_name: erasepath-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+volumes:
+  platform-data:
+  target-data:
+  redis-data:
