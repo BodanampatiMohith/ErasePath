@@ -10,6 +10,9 @@ import { redis } from './config/redis';
 import cookieParser from 'cookie-parser';
 import { authRouter, userRouter } from './routes/auth.routes';
 import { sourceRouter } from './routes/source.routes';
+import { requestRouter } from './routes/request.routes';
+import { verificationRouter } from './routes/verification.routes';
+import { auditRouter } from './routes/audit.routes';
 import { errorHandler } from './utils/errors';
 
 export function createApp() {
@@ -45,6 +48,9 @@ export function createApp() {
   app.use('/api/v1/auth', authRouter);
   app.use('/api/v1/users', userRouter);
   app.use('/api/v1/sources', sourceRouter);
+  app.use('/api/v1/requests', requestRouter);
+  app.use('/api/v1/verify', verificationRouter);
+  app.use('/api/v1/audit', auditRouter);
 
   app.use((_req, res) => res.status(404).json({ error: 'NOT_FOUND' }));
   app.use(errorHandler);
